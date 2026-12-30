@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trapline</title>
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <button class="brand" id="newGame" aria-label="Start a new game">
+          <span class="brand-mark"><span></span></span>
+          <span>TRAPLINE</span>
+        </button>
+
+        <div class="scoreboard" aria-label="Scoreboard">
+          <div class="score you">
+            <span class="score-label"><i></i>YOU</span>
+            <strong id="playerScore">0</strong>
+          </div>
+          <div class="round">
+            <span>ROUND</span>
+            <strong id="roundNumber">1 / 5</strong>
+          </div>
+          <div class="score rival">
+            <span class="score-label">RIVAL<i></i></span>
+            <strong id="rivalScore">0</strong>
+          </div>
+        </div>
+
+        <button class="icon-button" id="soundButton" aria-label="Toggle sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 3.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /></svg>
+        </button>
+      </header>
+
+      <section class="arena" aria-label="Trapline game board">
+        <aside class="side-panel left-panel">
+          <div class="panel-heading">
+            <span>YOU</span>
+            <b id="playerAmmo">4 traps</b>
+          </div>
+          <div class="panel-rule"></div>
+          <div class="trap-inventory" id="playerInventory"></div>
+
+          <button class="primary-button" id="deployButton">
+            <span class="crosshair">+</span>
+            <span>DEPLOY TRAP</span>
+            <kbd>SPACE</kbd>
+          </button>
+        </aside>
+
+        <div class="board-wrap">
+          <div class="board-header">
+            <span id="turnLabel">YOUR TURN</span>
+            <div class="turn-timer"><i id="timerBar"></i></div>
+          </div>
+          <canvas id="gameBoard" width="720" height="720" aria-label="Game board"></canvas>
+        </div>
+
+        <aside class="side-panel right-panel">
+          <div class="panel-heading">
+            <span>RIVAL</span>
+            <b id="rivalAmmo">4 traps</b>
+          </div>
+          <div class="panel-rule"></div>
+          <div class="trap-inventory rival-inventory" id="rivalInventory"></div>
+          <div class="intel">
+            <span>RIVAL PATTERN</span>
+            <b id="rivalPattern">READING...</b>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="statusbar">
+        <div class="status-copy">
+          <span class="pulse-dot"></span>
+          <span id="statusText">Select a tile to place your trap</span>
+        </div>
+        <button class="text-button" id="howToButton">HOW TO PLAY</button>
+      </footer>
+    </main>
+
+    <dialog id="howToDialog">
+      <button class="dialog-close" id="closeDialog" aria-label="Close">&times;</button>
+      <p class="dialog-kicker">FIELD MANUAL</p>
+      <h2>Trap the rival. <em>Own the line.</em></h2>
+      <ol>
+        <li><b>Choose a tile</b><span>Place one of your four traps inside the marked arena.</span></li>
+        <li><b>Cut off movement</b><span>Traps block tiles. The rival will try to reach the opposite side.</span></li>
+        <li><b>Win the round</b><span>First to block the rival's only route scores the round.</span></li>
+      </ol>
+    </dialog>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
